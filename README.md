@@ -2,21 +2,25 @@
 
 This repository contains my automation testing practice while completing a Playwright course on Udemy.
 
-The project is built with JavaScript and Playwright and is used to improve my skills in UI test automation.
+The project is built with JavaScript and Playwright and is used to improve my skills in UI test automation, code quality, and automation workflow practices.
 
 ## Tech Stack
 
 - JavaScript
-- Playwright
 - Node.js
+- Playwright
 - ESLint
 - Prettier
+- Husky
+- Git
 
 ## Project Structure
 
-```
+```text
 .
 ├── tests/
+├── .husky/
+│   └── pre-commit
 ├── playwright.config.js
 ├── eslint.config.js
 ├── package.json
@@ -77,11 +81,32 @@ Automatically fix ESLint issues:
 npm run lint:fix
 ```
 
+Check code formatting with Prettier:
+
+```bash
+npm run format:check
+```
+
 Format the project with Prettier:
 
 ```bash
 npm run format
 ```
+
+## Pre-commit Hooks
+
+This project uses Husky to run automated code quality checks before each commit.
+
+The `pre-commit` hook runs:
+
+```bash
+npm run lint
+npm run format:check
+```
+
+A commit is blocked if either ESLint or Prettier checks fail.
+
+This helps maintain consistent code quality and formatting throughout the project.
 
 ## Purpose
 
@@ -90,4 +115,6 @@ The purpose of this repository is to:
 - practice Playwright automation
 - improve JavaScript skills
 - learn test automation best practices
+- apply ESLint and Prettier for code quality
+- learn Git hooks and pre-commit automation with Husky
 - build a portfolio for QA Automation
